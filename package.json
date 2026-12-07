@@ -1,0 +1,13 @@
+{
+  "name": "mind-haven",
+  "version": "1.0.0",
+  "description": "Mental Health Supporter: A Digital Platform for Emotional Support, Self-Care, Mood Tracking, and Mental Well-Being",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

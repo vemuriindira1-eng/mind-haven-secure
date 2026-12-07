@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mental Health Supporter — Mind Haven</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="nav" id="nav">
+  <a class="brand" href="#home" data-route="home">
+    <span class="brand-badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 21s-7-4.35-9-9.5A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9 5.5C19 16.65 12 21 12 21z"/>
+      </svg>
+    </span>
+    <span class="brand-copy">
+      <strong>Mental Health Supporter</strong>
+      <small>Your emotional well-being matters.</small>
+    </span>
+  </a>
+
+  <nav class="nav-links" aria-label="Primary navigation">
+    <a href="#home" data-route="home" class="nav-link is-active">Home</a>
+    <a href="#about" data-route="about" class="nav-link">About</a>
+    <a href="#features" data-route="features" class="nav-link">Features</a>
+    <a href="#resources" data-route="resources" class="nav-link">Resources</a>
+    <a href="#emergency" data-route="emergency" class="nav-link nav-link--emergency">Emergency Support</a>
+    <a href="#dashboard" data-route="dashboard" class="nav-link nav-authed" hidden>Dashboard</a>
+    <a href="#profile" data-route="profile" class="nav-link nav-authed" hidden>Profile</a>
+  </nav>
+
+  <div class="nav-actions">
+    <div id="navLoggedOut" class="nav-auth-group">
+      <button type="button" class="nav-text-btn" id="navLoginBtn">Login</button>
+      <button type="button" class="btn btn--primary btn--sm" id="navSignupBtn">Sign Up</button>
+    </div>
+    <div id="navLoggedIn" class="nav-auth-group" hidden>
+      <span class="nav-user-greeting" id="navUserGreeting">Hi, Guest</span>
+      <button type="button" class="nav-exit-btn" id="navLogoutBtn" title="Exit session">↪ Exit</button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HOME / LANDING VIEW ================= -->
+<main class="main-shell">
+  <section class="view-section" id="view-home">
+    <div class="hero-card-wrap">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="pill-badge">🛡️ Digital Mental Wellness Platform</span>
+          <h1>Mental Health Supporter</h1>
+          <p class="hero-tagline">Your emotional well-being matters.</p>
+          <p class="hero-sub">
+            Welcome to a gentle digital platform built for mental health awareness,
+            daily emotional self-care, and trusted crisis intervention. Tailored
+            specifically for college students navigating academic pressure, emotional
+            fatigue, and personal growth.
+          </p>
+          <div class="hero-actions">
+            <div class="hero-actions-row">
+              <button type="button" class="btn btn--primary" id="heroGetStartedBtn">◎ Get Started Free</button>
+              <button type="button" class="btn btn--outline" id="heroPathwayBtn">↱ Interactive Pathway</button>
+            </div>
+            <div class="hero-actions-row">
+              <button type="button" class="btn btn--danger" id="heroEmergencyBtn">📞 Emergency Support</button>
+            </div>
+          </div>
+          <div class="hero-trust">
+            <span>○ No credit card required</span>
+            <span>•</span>
+            <span>○ 100% Confidential</span>
+            <span>•</span>
+            <span>○ Guest Access Available</span>
+          </div>
+        </div>
+
+        <div class="hero-affirmation-card">
+          <div class="affirmation-inner-box">
+            <div class="affirmation-head">
+              <span class="affirmation-kicker">✨ DAILY AFFIRMATION</span>
+              <button type="button" class="icon-btn" id="heroQuoteRefreshBtn" title="New affirmation">↻</button>
+            </div>
+            <blockquote class="affirmation-quote" id="heroQuoteText">
+              “You don't have to control your thoughts. You just have to stop letting them control you.”
+            </blockquote>
+            <p class="affirmation-author" id="heroQuoteAuthor">— Dan Millman</p>
+          </div>
+          <div class="hero-stats-row">
+            <div class="stat-box">
+              <strong>8</strong>
+              <span>Core Emotions</span>
+            </div>
+            <div class="stat-box">
+              <strong>4–4–6</strong>
+              <span>Breathwork</span>
+            </div>
+            <div class="stat-box">
+              <strong>24/7</strong>
+              <span>Verified Crisis</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="disclaimer-banner">
+        <span aria-hidden="true">ⓘ</span>
+        <span>This tool provides emotional support and self-care techniques. It is not a replacement for professional medical or psychiatric treatment.</span>
+      </div>
+    </div>
+
+    <!-- EVIDENCE-BASED FEATURES GRID -->
+    <section class="content-block" id="features-overview">
+      <p class="kicker-label">EVIDENCE-BASED FEATURES</p>
+      <h2 class="section-heading">Everything You Need in One Calm Place</h2>
+      <p class="section-sub">Mind Haven combines daily check-ins, relaxation exercises, journaling, educational guides, and AI-assisted emotional support.</p>
+
+      <div class="feature-grid">
+        <button type="button" class="feature-card" data-open-dashboard="mood">
+          <span class="feature-icon feature-icon--blue">😊</span>
+          <h3>8-Emotion Mood Tracker</h3>
+          <p>Log Happy, Good, Neutral, Restless, Stressed, Anxious, Overwhelmed, or Sad with visual trend bars.</p>
+        </button>
+        <button type="button" class="feature-card" data-open-dashboard="breathe">
+          <span class="feature-icon feature-icon--teal">🫁</span>
+          <h3>4–4–6 Guided Breathing</h3>
+          <p>Animated breathing orb with a live SVG countdown ring plus offline-ready relaxing soundscapes.</p>
+        </button>
+        <button type="button" class="feature-card" data-route-jump="resources">
+          <span class="feature-icon feature-icon--indigo">🖐️</span>
+          <h3>5–4–3–2–1 Grounding</h3>
+          <p>Interactive sensory grounding steps to pull your mind out of anxiety spirals and back into the present.</p>
+        </button>
+        <button type="button" class="feature-card" data-open-dashboard="journal">
+          <span class="feature-icon feature-icon--sky">📓</span>
+          <h3>Private Journal</h3>
+          <p>Write freely and manage personal reflections stored persistently in the backend JSON store.</p>
+        </button>
+        <button type="button" class="feature-card" id="featureOpenChatBtn">
+          <span class="feature-icon feature-icon--purple">💬</span>
+          <h3>Problem-Solving Chat</h3>
+          <p>Multi-turn emotional support companion with typo-tolerant understanding and a crisis safety gate.</p>
+        </button>
+        <button type="button" class="feature-card" data-open-dashboard="hydration">
+          <span class="feature-icon feature-icon--cyan">💧</span>
+          <h3>Hydration &amp; Self-Care</h3>
+          <p>Track 8 daily glasses of water, check off self-care habits, and receive gentle break reminders.</p>
+        </button>
+        <button type="button" class="feature-card" id="featureOpenPathwayBtn">
+          <span class="feature-icon feature-icon--amber">🔀</span>
+          <h3>Interactive Pathway</h3>
+          <p>Two-step flowchart that recommends the exact tool you need based on how you feel right now.</p>
+        </button>
+        <button type="button" class="feature-card" data-route-jump="emergency">
+          <span class="feature-icon feature-icon--red">📞</span>
+          <h3>24/7 Crisis Helplines</h3>
+          <p>One-click access to verified Indian helplines including KIRAN, iCall, Vandrevala, and 112.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- ABOUT / CSP OVERVIEW -->
+    <section class="content-block" id="about-overview">
+      <div class="about-card">
+        <div>
+          <p class="kicker-label">COMMUNITY SERVICE PROJECT · SDG 3</p>
+          <h2 class="section-heading">Why Mental Health Supporter?</h2>
+          <p class="section-sub">
+            Students and young adults face rising stress, anxiety, and emotional pressure, yet hesitation and fragmented tools keep many from seeking support. This platform aligns with UN Sustainable Development Goal (SDG) 3: Good Health and Well-Being.
+          </p>
+        </div>
+        <div class="about-meta-grid">
+          <div class="meta-tile">
+            <span class="meta-label">Platform Purpose</span>
+            <strong>Emotional Support, Self-Care &amp; Mood Tracking</strong>
+            <small>Aligned with UN SDG 3: Good Health and Well-Being</small>
+          </div>
+          <div class="meta-tile">
+            <span class="meta-label">Privacy &amp; Safety</span>
+            <strong>Deterministic Crisis Gate &amp; Guest Access</strong>
+            <small>Private local persistence · 24/7 verified helpline links</small>
+          </div>
+          <div class="meta-tile">
+            <span class="meta-label">Architecture</span>
+            <strong>HTML5, CSS3, Vanilla JS + Node.js &amp; Express</strong>
+            <small>REST APIs · Persistent JSON Store · Hybrid Support Chat</small>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ================= AUTH VIEW (CREATE ACCOUNT / SIGN IN / GUEST) ================= -->
+  <section class="view-section" id="view-auth" hidden>
+    <div class="auth-wrapper">
+      <div class="auth-card">
+        <div class="auth-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 21s-7-4.35-9-9.5A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9 5.5C19 16.65 12 21 12 21z"/>
+          </svg>
+        </div>
+        <h2 id="authTitle">Create Free Account</h2>
+        <p class="auth-subtitle" id="authSubtitle">Join the Mental Health Supporter community</p>
+
+        <form id="authForm" class="auth-form">
+          <div class="form-field" id="authNameField">
+            <label for="authName">Full Name</label>
+            <input type="text" id="authName" placeholder="e.g. Alex Johnson" autocomplete="name" />
+          </div>
+          <div class="form-field">
+            <label for="authEmail">Email Address</label>
+            <input type="email" id="authEmail" placeholder="alex@college.edu" required autocomplete="email" />
+          </div>
+          <div class="form-field">
+            <label for="authPassword">Password (min. 8 characters, letters + numbers)</label>
+            <input type="password" id="authPassword" placeholder="••••••••" required minlength="8" maxlength="100" />
+          </div>
+          <div class="form-field" id="authConfirmField">
+            <label for="authConfirm">Confirm Password</label>
+            <input type="password" id="authConfirm" placeholder="••••••••" />
+          </div>
+          <p class="form-error" id="authError" aria-live="polite"></p>
+          <button type="submit" class="btn btn--primary btn--full" id="authSubmitBtn">Register</button>
+        </form>
+
+        <div class="auth-divider"><span>Or test immediately</span></div>
+        <button type="button" class="btn btn--outline btn--full" id="authGuestBtn">👤 Continue as Guest</button>
+
+        <p class="auth-switch">
+          <span id="authSwitchPrompt">Already registered?</span>
+          <button type="button" class="link-btn" id="authSwitchBtn">Sign in</button>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DASHBOARD VIEW ================= -->
+  <section class="view-section" id="view-dashboard" hidden>
+    <div class="dashboard-header">
+      <div>
+        <span class="date-pill" id="dashDatePill">📅 Today</span>
+        <h1 class="dash-title" id="dashWelcome">Welcome!</h1>
+        <p class="dash-sub">How are you feeling right now? Take a gentle moment to check in with yourself.</p>
+      </div>
+      <div class="dash-top-actions">
+        <button type="button" class="btn btn--outline" id="dashFlowchartBtn">🔀 Launch Support Flowchart</button>
+        <button type="button" class="btn btn--primary" id="dashFullMoodBtn">😊 Full Mood Tracker</button>
+      </div>
+    </div>
+
+    <div class="disclaimer-banner">
+      <span aria-hidden="true">ⓘ</span>
+      <span>This tool provides emotional support and self-care techniques. It is not a replacement for professional medical or psychiatric treatment.</span>
+    </div>
+
+    <!-- QUICK DAILY MOOD CHECK-IN (8 CORE EMOTIONS) -->
+    <div class="card dash-checkin-card" id="moodSection">
+      <div class="card-head">
+        <div>
+          <h3>😊 Quick Daily Mood Check-in</h3>
+          <p class="card-sub">Click an emotion below to quickly log how you are feeling at this moment:</p>
+        </div>
+        <span class="badge" id="moodInsightsBadge">0 check-ins</span>
+      </div>
+
+      <div class="emotion-grid" id="moodPicker">
+        <button type="button" class="emotion-chip" data-mood="happy">😊 Happy</button>
+        <button type="button" class="emotion-chip" data-mood="good">🙂 Good</button>
+        <button type="button" class="emotion-chip" data-mood="neutral">😐 Neutral</button>
+        <button type="button" class="emotion-chip" data-mood="restless">😬 Restless</button>
+        <button type="button" class="emotion-chip" data-mood="stressed">😣 Stressed</button>
+        <button type="button" class="emotion-chip" data-mood="anxious">😰 Anxious</button>
+        <button type="button" class="emotion-chip" data-mood="overwhelmed">😵 Overwhelmed</button>
+        <button type="button" class="emotion-chip" data-mood="sad">😔 Sad</button>
+      </div>
+
+      <div class="mood-note-row">
+        <input type="text" id="moodNote" class="text-input" placeholder="Optional note — what's behind this feeling?" />
+        <button type="button" class="btn btn--primary" id="logMoodBtn">Log Mood</button>
+      </div>
+      <p class="hint" id="moodStatus" aria-live="polite"></p>
+    </div>
+
+    <!-- 3-COLUMN SUMMARY ROW -->
+    <div class="summary-grid">
+      <div class="card summary-card">
+        <h4>Today's Check-in</h4>
+        <div id="todayCheckinBox" class="today-checkin-box">
+          <p class="muted-text">No check-in yet today.</p>
+          <small>Select an emotion above to log your current mood!</small>
+        </div>
+      </div>
+
+      <div class="card summary-card">
+        <div class="summary-card-head">
+          <h4>Daily Affirmation ✨</h4>
+          <button type="button" class="icon-btn" id="dashQuoteRefreshBtn" title="New quote">↻</button>
+        </div>
+        <blockquote class="mini-quote" id="dashQuoteText">Loading affirmation…</blockquote>
+        <small class="mini-author" id="dashQuoteAuthor"></small>
+      </div>
+
+      <div class="card summary-card" id="hydrationSection">
+        <div class="summary-card-head">
+          <h4>💧 Water Hydration</h4>
+          <span class="hydration-badge" id="hydrationCount">0 / 8 Glasses</span>
+        </div>
+        <div class="hydration-bar"><div class="hydration-bar-fill" id="hydrationBarFill"></div></div>
+        <div class="hydration-glasses" id="hydrationGlasses" aria-label="Water glasses"></div>
+        <div class="hydration-actions">
+          <button type="button" class="btn btn--primary btn--sm" id="hydrationAddBtn">+ Drink Glass</button>
+          <button type="button" class="btn btn--outline btn--sm" id="hydrationSubBtn">−</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUICK SUPPORT MODULES -->
+    <div class="modules-header">
+      <h2>Quick Support Modules</h2>
+      <div class="reminder-controls">
+        <button type="button" class="btn btn--outline btn--sm" id="triggerReminderBtn">🔔 Self-care reminder</button>
+        <button type="button" class="btn btn--outline btn--sm" id="toggleRemindersBtn" aria-pressed="true">Auto reminders: ON</button>
+      </div>
+    </div>
+
+    <div class="selfcare-habits-bar" id="selfcareChecklist" aria-label="Daily self-care checklist">
+      <button type="button" class="habit-pill" data-habit="water">💧 Morning hydration</button>
+      <button type="button" class="habit-pill" data-habit="stretch">🧘 Stretched shoulders</button>
+      <button type="button" class="habit-pill" data-habit="eyes">👀 20-20-20 eye break</button>
+      <button type="button" class="habit-pill" data-habit="meal">🥗 Proper meal</button>
+      <button type="button" class="habit-pill" data-habit="breath">🌬️ Slow breathing</button>
+    </div>
+
+    <div class="modules-grid">
+      <!-- MOOD HISTORY CHART & DATA INSIGHTS -->
+      <div class="card module-card" id="moodChartCard">
+        <div class="card-head">
+          <div>
+            <h4>Mood History &amp; Wellness Insights</h4>
+            <p class="card-sub" id="moodInsights">Log check-ins to track patterns</p>
+          </div>
+          <span class="badge" id="entryCount">0 entries</span>
+        </div>
+        <div class="chart" id="moodChart" aria-label="Mood history chart"></div>
+        <div class="chart-axis">
+          <span>sad/overwhelmed</span><span>stressed/anxious</span><span>neutral</span><span>good</span><span>happy</span>
+        </div>
+        <div class="insights-box" id="insightsPanel">
+          <div class="insights-bars">
+            <div class="insight-row"><span>Positive</span><div class="insight-track"><div class="insight-fill insight-fill--pos" id="insPosBar"></div></div><strong id="insPosPct">0%</strong></div>
+            <div class="insight-row"><span>Neutral</span><div class="insight-track"><div class="insight-fill insight-fill--neu" id="insNeuBar"></div></div><strong id="insNeuPct">0%</strong></div>
+            <div class="insight-row"><span>Stress/Low</span><div class="insight-track"><div class="insight-fill insight-fill--low" id="insLowBar"></div></div><strong id="insLowPct">0%</strong></div>
+          </div>
+          <p class="insight-tip" id="insightTip">Log 1 or more moods to unlock personalized emotional trend insights.</p>
+        </div>
+        <div class="mood-recent" id="moodRecent"></div>
+      </div>
+
+      <!-- 4-4-6 BREATHING ORB + RELAXING MUSIC -->
+      <div class="card module-card" id="breatheSection">
+        <div class="card-head">
+          <div>
+            <h4>4–4–6 Guided Breathing &amp; Soundscapes</h4>
+            <p class="card-sub">In for 4s · Hold for 4s · Out for 6s</p>
+          </div>
+          <span class="badge" id="musicStatusBadge">Audio paused</span>
+        </div>
+
+        <div class="breath-stage">
+          <div class="breath-orb" id="breathOrb">
+            <svg class="breath-progress-svg" viewBox="0 0 220 220" aria-hidden="true">
+              <circle class="breath-progress-track" cx="110" cy="110" r="102" />
+              <circle class="breath-progress-fill" id="breathProgressRing" cx="110" cy="110" r="102" />
+            </svg>
+            <div class="ring ring-1"></div>
+            <div class="ring ring-2"></div>
+            <div class="ring-core"></div>
+            <span class="breath-label" id="breathLabel">tap start</span>
+            <span class="breath-countdown" id="breathCountdown">4 · 4 · 6 rhythm</span>
+          </div>
+          <div class="breath-controls">
+            <button type="button" class="btn btn--primary btn--sm" id="breathStartBtn">Start breathing</button>
+            <button type="button" class="btn btn--outline btn--sm" id="breathStopBtn" disabled>Stop</button>
+          </div>
+          <p class="hint" id="breathStats"></p>
+        </div>
+
+        <div class="music-box" id="musicSection">
+          <span class="mini-kicker">🎧 RELAXING MUSIC (OFFLINE SOUNDSCAPES)</span>
+          <div class="music-tracks" id="musicTracks">
+            <button type="button" class="music-track is-active" data-track="rain">🌧️ Soft Rain</button>
+            <button type="button" class="music-track" data-track="ocean">🌊 Ocean Waves</button>
+            <button type="button" class="music-track" data-track="pad">🎹 Calm Pad</button>
+            <button type="button" class="music-track" data-track="forest">🍃 Forest Breeze</button>
+          </div>
+          <div class="music-controls">
+            <button type="button" class="btn btn--primary btn--sm" id="musicToggleBtn">Play soundscape</button>
+            <label class="music-volume">
+              <span>Vol</span>
+              <input type="range" id="musicVolume" min="0" max="100" value="45" aria-label="Soundscape volume" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK WELL-BEING SCORE (5-FACTOR SELF-CHECK) -->
+      <div class="card module-card" id="wellnessCheckCard">
+        <div class="card-head">
+          <div>
+            <h4>📊 Quick Well-Being Score</h4>
+            <p class="card-sub">Rate today (1–10) for an instant balance check &amp; action tip.</p>
+          </div>
+          <span class="badge" id="wellnessStatusBadge">Not checked</span>
+        </div>
+        <div class="score-layout">
+          <div class="score-gauge">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="score-track" cx="60" cy="60" r="50" />
+              <circle class="score-fill" id="wellnessScoreRing" cx="60" cy="60" r="50" />
+            </svg>
+            <div class="score-center">
+              <strong id="wellnessScoreValue">--</strong>
+              <span>/ 100</span>
+            </div>
+          </div>
+          <div class="score-sliders">
+            <label class="slider-row"><span>😴 Sleep</span><input type="range" min="1" max="10" value="6" data-wkey="sleep" /><strong id="wValSleep">6</strong></label>
+            <label class="slider-row"><span>⚡ Energy</span><input type="range" min="1" max="10" value="6" data-wkey="energy" /><strong id="wValEnergy">6</strong></label>
+            <label class="slider-row"><span>🎯 Focus</span><input type="range" min="1" max="10" value="6" data-wkey="focus" /><strong id="wValFocus">6</strong></label>
+            <label class="slider-row"><span>🕊️ Calmness</span><input type="range" min="1" max="10" value="6" data-wkey="calm" /><strong id="wValCalm">6</strong></label>
+            <label class="slider-row"><span>🤝 Connected</span><input type="range" min="1" max="10" value="6" data-wkey="social" /><strong id="wValSocial">6</strong></label>
+          </div>
+        </div>
+        <div class="score-footer">
+          <p class="insight-tip" id="wellnessAdvice">Adjust sliders and save to calculate your wellness balance.</p>
+          <button type="button" class="btn btn--primary btn--sm" id="saveWellnessScoreBtn">Save Check-in</button>
+        </div>
+      </div>
+
+      <!-- CALM STUDY FOCUS TIMER (POMODORO + RAIN AUDIO SYNC) -->
+      <div class="card module-card" id="focusTimerCard">
+        <div class="card-head">
+          <div>
+            <h4>⏱️ Calm Study Focus Timer</h4>
+            <p class="card-sub">Beat academic overload with calm, timed study sprints.</p>
+          </div>
+          <span class="badge" id="focusSprintBadge">0 sprints today</span>
+        </div>
+        <div class="focus-modes" id="focusModes">
+          <button type="button" class="guide-filter is-active" data-mins="25">25m Focus</button>
+          <button type="button" class="guide-filter" data-mins="15">15m Quick Sprint</button>
+          <button type="button" class="guide-filter" data-mins="5">5m Break</button>
+        </div>
+        <div class="focus-clock" id="focusClockDisplay">25:00</div>
+        <label class="focus-audio-opt">
+          <input type="checkbox" id="focusRainSync" checked />
+          <span>Play Soft Rain soundscape automatically while focusing</span>
+        </label>
+        <div class="breath-controls focus-actions">
+          <button type="button" class="btn btn--primary btn--sm" id="focusStartBtn">Start Timer</button>
+          <button type="button" class="btn btn--outline btn--sm" id="focusPauseBtn" disabled>Pause</button>
+          <button type="button" class="btn btn--outline btn--sm" id="focusResetBtn">Reset</button>
+        </div>
+      </div>
+
+      <!-- PRIVATE JOURNAL -->
+      <div class="card module-card module-card--wide" id="journalSection">
+        <div class="card-head">
+          <div>
+            <h4>📓 Private Journal</h4>
+            <p class="card-sub">Express your thoughts safely — persistently stored on the backend.</p>
+          </div>
+          <div class="journal-tools">
+            <input type="search" id="journalSearchInput" class="text-input text-input--sm" placeholder="🔍 Filter entries..." aria-label="Search journal entries" />
+            <button type="button" class="btn btn--outline btn--sm" id="exportJournalBtn">⬇ Export (.txt)</button>
+          </div>
+        </div>
+        <div class="journal-split">
+          <div>
+            <input type="text" id="journalTitle" class="text-input" placeholder="Entry title (optional)" />
+            <textarea id="journalContent" class="text-input" rows="4" placeholder="Write what's on your mind..."></textarea>
+            <button type="button" class="btn btn--primary" id="saveJournalBtn">Save Journal Entry</button>
+            <p class="hint" id="journalStatus" aria-live="polite"></p>
+          </div>
+          <div class="journal-list-wrap">
+            <div class="journal-empty" id="journalEmpty">Nothing written yet. Your reflections will appear here.</div>
+            <div id="journalEntries"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESOURCES / STUDENT EDUCATION HUB VIEW ================= -->
+  <section class="view-section" id="view-resources" hidden>
+    <div class="hub-header">
+      <span class="pill-badge">Student Education Hub</span>
+      <h1>Mental Health Awareness &amp; Guides</h1>
+      <p class="hero-sub">Evidence-grounded information on understanding stress, anxiety, self-care routines, and professional help.</p>
+    </div>
+
+    <div class="disclaimer-banner">
+      <span aria-hidden="true">ⓘ</span>
+      <span>This tool provides emotional support and self-care techniques. It is not a replacement for professional medical or psychiatric treatment.</span>
+    </div>
+
+    <!-- 5-4-3-2-1 SENSORY GROUNDING EXERCISE CARD -->
+    <div class="card grounding-hub-card" id="groundingSection">
+      <div class="card-head">
+        <div>
+          <span class="mini-kicker">Quick Wellness Technique</span>
+          <h3>The 5–4–3–2–1 Sensory Grounding Exercise</h3>
+          <p class="card-sub">When acute anxiety or spiraling thoughts hit, tap each sense below to bring your focus back into the room:</p>
+        </div>
+        <div class="grounding-meta">
+          <span class="badge" id="groundingBadge">0 / 5 senses</span>
+          <button type="button" class="btn btn--outline btn--sm" id="groundingResetBtn">Reset</button>
+        </div>
+      </div>
+      <div class="grounding-bar"><div class="grounding-bar-fill" id="groundingBarFill"></div></div>
+      <div class="grounding-grid" id="groundingSteps"></div>
+      <p class="hint" id="groundingStatus"></p>
+    </div>
+
+    <!-- CATEGORY TABS + SEARCH BAR -->
+    <div class="hub-toolbar">
+      <div class="guide-filters" id="guideFilters" role="tablist" aria-label="Article categories">
+        <button type="button" class="guide-filter is-active" data-guide="all">All</button>
+        <button type="button" class="guide-filter" data-guide="Stress Management">Stress Management</button>
+        <button type="button" class="guide-filter" data-guide="Anxiety Awareness">Anxiety Awareness</button>
+        <button type="button" class="guide-filter" data-guide="Depression Awareness">Depression Awareness</button>
+        <button type="button" class="guide-filter" data-guide="Self-Care">Self-Care</button>
+        <button type="button" class="guide-filter" data-guide="Professional Support">Professional Support</button>
+      </div>
+      <div class="hub-search">
+        <input type="search" id="guideSearchInput" class="text-input" placeholder="🔍 Search articles or topic" aria-label="Search articles or topic" />
+      </div>
+    </div>
+
+    <div class="guide-grid" id="guideGrid"></div>
+  </section>
+
+  <!-- ================= EMERGENCY SUPPORT VIEW ================= -->
+  <section class="view-section" id="view-emergency" hidden>
+    <div class="emergency-banner">
+      <span class="pill-badge pill-badge--red">24/7 Verified Crisis Resources</span>
+      <h1>If It's Urgent, Please Reach Out to a Real Person</h1>
+      <p>You matter, and trained counsellors are available right now—free and confidential.</p>
+    </div>
+    <div class="helpline-grid" id="helplineGrid"></div>
+  </section>
+
+  <!-- ================= PROFILE VIEW ================= -->
+  <section class="view-section" id="view-profile" hidden>
+    <div class="card profile-card">
+      <div class="profile-head">
+        <div class="profile-avatar" id="profileAvatar">G</div>
+        <div>
+          <h2 id="profileName">Guest User</h2>
+          <p class="card-sub" id="profileEmail">Testing in Guest Mode</p>
+        </div>
+      </div>
+      <div class="profile-stats">
+        <div class="stat-box"><strong id="profMoodCount">0</strong><span>Mood Logs</span></div>
+        <div class="stat-box"><strong id="profJournalCount">0</strong><span>Journal Entries</span></div>
+        <div class="stat-box"><strong id="profWaterCount">0/8</strong><span>Water Glasses</span></div>
+      </div>
+      <div class="profile-actions">
+        <button type="button" class="btn btn--primary" data-route-jump="dashboard">Back to Dashboard</button>
+        <button type="button" class="btn btn--outline" id="profileSwitchBtn">Switch Account / Exit</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= INTERACTIVE FLOWCHART PATHWAY MODAL ================= -->
+<div class="modal-backdrop" id="pathwayModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-label="Interactive Flowchart Wellness Pathway">
+    <div class="modal-head">
+      <div>
+        <span class="mini-kicker">Interactive Flowchart</span>
+        <h3>Wellness Support Pathway</h3>
+      </div>
+      <button type="button" class="icon-btn" id="pathwayCloseBtn" aria-label="Close pathway">✕</button>
+    </div>
+
+    <div class="pathway-flow">
+      <div class="pathway-node is-active">
+        <span class="pathway-step-tag">Step 1 · How does your mind feel right now?</span>
+        <div class="pathway-options" id="pathwayStep1">
+          <button type="button" class="pathway-chip" data-feeling="anxious">⚡ Anxious / Overthinking</button>
+          <button type="button" class="pathway-chip" data-feeling="stressed">📚 Stressed / Overloaded</button>
+          <button type="button" class="pathway-chip" data-feeling="low">🌧️ Sad / Low / Lonely</button>
+          <button type="button" class="pathway-chip" data-feeling="tired">🔋 Exhausted / Can't Sleep</button>
+          <button type="button" class="pathway-chip" data-feeling="urgent">🆘 Urgent Distress</button>
+        </div>
+      </div>
+
+      <div class="pathway-arrow">↓</div>
+
+      <div class="pathway-node is-muted" id="pathwayNode2">
+        <span class="pathway-step-tag">Step 2 · What kind of support fits right now?</span>
+        <div class="pathway-options" id="pathwayStep2">
+          <button type="button" class="pathway-chip" data-style="body">🫁 Quick body reset (2 mins)</button>
+          <button type="button" class="pathway-chip" data-style="plan">📝 Organize thoughts / plan</button>
+          <button type="button" class="pathway-chip" data-style="talk">💬 Talk it through in Chat</button>
+        </div>
+      </div>
+
+      <div class="pathway-arrow">↓</div>
+
+      <div class="pathway-result">
+        <span class="pathway-step-tag">Recommended Next Step</span>
+        <h4 id="pathwayResultTitle">Pick how you feel in Step 1 to generate your pathway</h4>
+        <p id="pathwayResultDesc">Every path routes directly to the best tool for your current emotional state.</p>
+        <div class="pathway-result-actions" id="pathwayResultActions"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ARTICLE READER MODAL ================= -->
+<div class="modal-backdrop" id="articleModal" hidden>
+  <div class="modal-card modal-card--narrow" role="dialog" aria-modal="true" aria-label="Wellness Guide Article">
+    <div class="modal-head">
+      <div>
+        <span class="badge" id="articleModalCategory">Category</span>
+        <h3 id="articleModalTitle">Article Title</h3>
+      </div>
+      <button type="button" class="icon-btn" id="articleCloseBtn" aria-label="Close article">✕</button>
+    </div>
+    <p class="article-summary" id="articleModalSummary"></p>
+    <div class="article-section">
+      <h4>Common Signs</h4>
+      <ul id="articleModalSigns"></ul>
+    </div>
+    <div class="article-section">
+      <h4>Healthy Coping Strategies</h4>
+      <ul id="articleModalStrategies"></ul>
+    </div>
+  </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <p class="footer-title"><strong>Mental Health Supporter</strong> — A Digital Platform for Emotional Support, Self-Care, Mood Tracking, and Mental Well-Being</p>
+  <p class="footer-credit">
+    Designed for everyday emotional wellness, guided relaxation, private journaling, and crisis awareness (UN SDG 3).<br/>
+    This platform provides self-care tools and educational resources; it is not a replacement for professional medical diagnosis, therapy, or emergency services.
+  </p>
+</footer>
+
+<div class="toast" id="reminderToast"></div>
+
+<!-- ================= FLOATING SUPPORT CHATBOT ================= -->
+<button class="chat-fab" id="chatFab" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="chatPanel" aria-label="Open support chat">
+  <span class="chat-fab-icon">💬</span>
+  <span class="chat-fab-label">Support Chat</span>
+  <span class="chat-fab-dot" id="chatFabDot" hidden></span>
+</button>
+
+<div class="chat-panel" id="chatPanel" role="dialog" aria-modal="false" aria-label="Mental Health Supporter chat" hidden>
+  <header class="chat-panel-head">
+    <div class="chat-panel-head-copy">
+      <span class="chat-panel-title">Mind Haven Companion</span>
+      <span class="chat-panel-status">
+        <span class="status-dot" id="chatStatusDot"></span>
+        <span id="chatStatusText">Checking mode…</span>
+      </span>
+    </div>
+    <div class="chat-panel-head-actions">
+      <button class="chat-panel-clear" id="chatClearBtn" type="button" title="Clear conversation">Clear</button>
+      <button class="chat-panel-close" id="chatPanelClose" type="button" aria-label="Close chat">✕</button>
+    </div>
+  </header>
+
+  <div class="chat-log" id="chatLog"></div>
+  <div class="chat-quick-replies" id="chatQuickReplies" hidden></div>
+
+  <form id="chatForm" class="chat-form">
+    <input type="text" id="chatInput" class="text-input" placeholder="Share how you're feeling…" autocomplete="off" maxlength="600" />
+    <button type="submit" class="btn btn--primary btn--sm" id="chatSendBtn">Send</button>
+  </form>
+  <p class="chat-disclaimer">Not a therapist. In an emergency, call <strong>112</strong> or check <strong>Emergency Support</strong>.</p>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
